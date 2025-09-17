@@ -1,0 +1,38 @@
+﻿@using EcommAPP.Areas.Admin.Models
+
+@model IEnumerable<Category>
+
+<h1>Category</h1>
+
+
+   
+    <div class="py-xxl-3">
+   
+        <a asp-area="Admin" asp-action="Create" asp-controller="Category" class="btn btn-primary">Create New Category</a>
+</div>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Display number</th>
+            <th>modify</th>
+            <th>Remove</th>
+        </tr>
+    </thead>
+<tbody>
+    
+        @foreach (var category in Model)
+        {
+            <tr>
+                <td>@category.CategoryName</td>
+                <td>@category.Displaynum</td>
+                <td>
+                    <a asp-area="Admin" asp-action="Edit" asp-controller="Category" asp-route-id="@category.Id" class="btn btn-dark">edit</a>
+                </td>
+                <td>
+                    <a asp-area="Admin" asp-action="Delete" asp-controller="Category" asp-route-id="@category.Id"class="btn btn-danger">Delete</a>
+                </td>
+.            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,15 @@
+﻿@{
+    ViewData["Title"] = "Add To Cart";
+}
+
+<h2>Add Product to Cart</h2>
+
+<form asp-action="AddToCart" method="post">
+    <div class="form-group">
+        <label for="productName">Product Name</label>
+        <input type="text" name="productName" id="productName" class="form-control" />
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary">Add to Cart</button>
+    <a asp-action="Index" class="btn btn-secondary">View Cart</a>
+</form>

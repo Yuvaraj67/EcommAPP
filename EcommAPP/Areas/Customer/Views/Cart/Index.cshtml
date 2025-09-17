@@ -1,0 +1,40 @@
+﻿@model IEnumerable<EcommAPP.Areas.Customer.Models.Cart>
+
+<h2>Your Cart</h2>
+
+@if (!Model.Any())
+{
+    <p>No items in cart.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Product.ProductName</td>
+                    <td>@item.Product.Price</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.totalAmount</td>
+                    <td>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Remove</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4>
+        Total: @Model.Sum(x => x.totalAmount)
+    </h4>
+}
